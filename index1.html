@@ -1,0 +1,678 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egyptour        </title>
+    <link rel="icon" href="https://i.postimg.cc/mrdmRqqX/IMG-20251106-WA0041.jpg" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .logo img {
+            width: 60px;
+            height: 60px;
+            margin-left: 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .logo h1 {
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .tagline {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+        .card h2 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c19a2f;
+            font-size: 1.6rem;
+        }
+        .card h3 {
+            color: #1a2a6c;
+            margin: 15px 0 10px;
+            font-size: 1.3rem;
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .search-box {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        #search-input {
+            flex: 1;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #c19a2f;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        #search-button {
+            padding: 12px 25px;
+            background-color: #c19a2f;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        #search-button:hover {
+            background-color: #a88424;
+        }
+        .highlight {
+            background-color: #ffeb3b;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background-color: #1a2a6c;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #152258;
+        }
+        .btn-secondary {
+            background-color: #c19a2f;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #a88424;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .search-box, .auth-buttons {
+                flex-direction: column;
+            }
+            #search-input, #search-button {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            .auth-buttons .btn {
+                margin-bottom: 10px;
+            }
+            .logo h1 {
+                font-size: 2rem;
+            }
+            .tagline {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+ 
+
+    <script>
+        document.getElementById('search-button').addEventListener('click', performSearch);
+        function performSearch() {
+            const searchTerm = document.getElementById('search-input').value.trim();
+            if (searchTerm === '') { alert('يرجى إدخال كلمة للبحث'); return; }
+            removeHighlights();
+            const cards = document.querySelectorAll('.card');
+            let found = false;
+            cards.forEach(card => {
+                const elements = card.querySelectorAll('h2, h3, p');
+                let cardContainsTerm = false;
+                elements.forEach(element => {
+                    const originalText = element.textContent;
+                    if (originalText.toLowerCase().includes(searchTerm.toLowerCase())) {
+                        highlightText(element, searchTerm);
+                        cardContainsTerm = true;
+                    }
+                });
+                if (cardContainsTerm && !found) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    found = true;
+                }
+            });
+            if (!found) { alert('لم يتم العثور على "' + searchTerm + '" في المحتوى'); }
+        }
+        function highlightText(element, searchTerm) {
+            const text = element.innerHTML;
+            const regex = new RegExp(`(${escapeRegExp(searchTerm)})`, 'gi');
+            const highlightedText = text.replace(regex, '<span class="highlight">$1</span>');
+            element.innerHTML = highlightedText;
+        }
+        function escapeRegExp(string) { return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+        function removeHighlights() {
+            const highlights = document.querySelectorAll('.highlight');
+            highlights.forEach(highlight => {
+                const parent = highlight.parentNode;
+                parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                parent.normalize();
+            });
+        }
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') { performSearch(); }
+        });
+        document.getElementById('guest-btn').addEventListener('click', function() {
+            alert('مرحباً بك كزائر! يمكنك تصفح جميع محتويات الموقع.');
+        });
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const email = prompt('أدخل بريدك الإلكتروني:');
+            if (!email) return;
+            const password = prompt('أدخل كلمة المرور:');
+            if (!password) return;
+            if (email && password) {
+                alert('تم تسجيل الدخول بنجاح! مرحباً بك في موقع مصر - بلد الحضارات.');
+            } else { alert('فشل تسجيل الدخول. يرجى التحقق من بياناتك.'); }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.onerror = function() {
+                    this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjQwMCIgeT0iMzAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM5OTkiPue+juWbvTwvdGV4dD48L3N2Zz4=';
+                    this.alt = 'صورة غير متوفرة';
+                };
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egyptour   </title>
+    <link rel="icon" href="https://i.postimg.cc/mrdmRqqX/IMG-20251106-WA0041.jpg" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo img {
+            width: 60px;
+            height: 60px;
+            margin-left: 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tagline {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card h2 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c19a2f;
+            font-size: 1.6rem;
+        }
+        
+        .card h3 {
+            color: #1a2a6c;
+            margin: 15px 0 10px;
+            font-size: 1.3rem;
+        }
+        
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-box {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        #search-input {
+            flex: 1;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #c19a2f;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        
+        #search-button {
+            padding: 12px 25px;
+            background-color: #c19a2f;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        #search-button:hover {
+            background-color: #a88424;
+        }
+        
+        .highlight {
+            background-color: #ffeb3b;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background-color: #1a2a6c;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #152258;
+        }
+        
+        .btn-secondary {
+            background-color: #c19a2f;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #a88424;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .search-box, .auth-buttons {
+                flex-direction: column;
+            }
+            
+            #search-input, #search-button {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            
+            .auth-buttons .btn {
+                margin-bottom: 10px;
+            }
+            
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="https://i.postimg.cc/mrdmRqqX/IMG-20251106-WA0041.jpg" alt="شعار Egyptour">
+                <h1>Egyptour</h1>
+            </div>
+            <p class="tagline">اكتشف عراقة مصر وأسرار حضارتها</p>
+        </header>
+        
+        <div class="card">
+            <h2>مصر بلد الحضارات المتعاقبة</h2>
+            <p>مصر صاحبة أطول تاريخ ممتد منذ أكثر من سبعة آلاف عام قبل الميلاد إلى اليوم، وعبر هذا التاريخ الطويل أصبحت مصر تمتلك عمقًا حضاريًا وإرثًا تاريخيًا عظيمًا وفريدًا من نوعه، وفيها منشآت أثرية عظيمة، وأكثر شيءٍ ساهم في قيام الحضارات فيها هو وجود نهر النيل الذي يُشقّ أراضيها.</p>
+        </div>
+        <!-- نوتة قصيرة للآثار المتاحة للبحث -->
+<div class="note-box-short">
+  <h3>📝 آثار متاحة للبحث:</h3>
+  <p>قناع توت عنخ آمون، مراكب الشمس، طريق الكباش، أهرامات الجيزة، أبو الهول، حجر رشيد، معابد: حتشبسوت، فيله، الكرنك، أبو سمبل، التابوت الفضي، تمثال رمسيس الثاني.</p>
+</div>
+
+<style>
+.note-box-short {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-left: 6px solid #c19a2f;
+  padding: 15px 20px;
+  margin: 20px 0;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  color: #1a2a6c;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.note-box-short:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.note-box-short h3 {
+  margin-bottom: 10px;
+  color: #c19a2f;
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+</style>
+
+        
+        <div class="card">
+            <h2> Egyptour Search</h2>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="اكتب كلمة البحث هنا...">
+                <button id="search-button">بحث</button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>تمثال رمسيس الثاني</h2>
+            <img src=" https://i.postimg.cc/Z5yCcyPV/Screenshot-com-google-android-googlequicksearchbox.png" alt="تمثال رمسيس الثاني">
+            
+            <h3>👑 من هو رمسيس الثاني؟</h3>
+            <p><strong>الاسم الكامل:</strong> الملك رمسيس الثاني (المعروف بـ رمسيس الأكبر).</p>
+            <p><strong>الأسرة:</strong> التاسعة عشرة.</p>
+            <p><strong>فترة الحكم:</strong> حوالي من 1279 إلى 1213 قبل الميلاد (66 سنة تقريبًا!).</p>
+            <p>يُعتبر من أعظم ملوك الفراعنة، قاد حروبًا، وبنى معابد وتماثيل ضخمة، وترك آثارًا في كل أنحاء مصر.</p>
+            
+            <h3>🏺 أشهر تماثيله</h3>
+            <p><strong>1. تمثال رمسيس الثاني في ميت رهينة (الجيزة)</strong></p>
+            <p>وُجد في ميت رهينة بالقرب من ممفيس (العاصمة القديمة لمصر).</p>
+            <p>مصنوع من الحجر الجيري.</p>
+            <p>يبلغ طوله حوالي 10 أمتار، وكان في الأصل يقف منتصبًا لكن وُجد ملقى على الأرض.</p>
+            
+            <p><strong>2. تماثيل معبد أبو سمبل (أسوان)</strong></p>
+            <p>أمام معبد أبو سمبل الكبير توجد أربعة تماثيل عملاقة لرمسيس الثاني.</p>
+            <p>ارتفاع كل تمثال حوالي 20 مترًا!</p>
+            <p>محفورة مباشرة في جبل من الحجر الرملي.</p>
+        </div>
+        
+        <div class="card">
+            <h2>قناع توت عنخ آمون</h2>
+            <img src=" https://i.postimg.cc/B6fDDBdj/Screenshot-com-android-chrome.png" alt="قناع توت عنخ آمون">
+            
+            <h3>👑 الوصف العام</h3>
+            <p><strong>الاسم:</strong> قناع توت عنخ آمون الجنائزي</p>
+            <p><strong>الملك:</strong> توت عنخ آمون (من ملوك الأسرة الثامنة عشرة)</p>
+            <p><strong>الوظيفة:</strong> وُضع على وجه المومياء لحماية الملك في الحياة الآخرة وفق العقيدة المصرية القديمة.</p>
+            
+            <h3>⚒️ الخامات والتصميم</h3>
+            <p>مصنوع من الذهب الخالص (حوالي 11 كجم).</p>
+            <p><strong>مرصّع بأحجار كريمة ونصف كريمة مثل:</strong></p>
+            <p>اللازورد (الأزرق)، العقيق، الفيروز، الزجاج الملون</p>
+            
+            <h3>⚰️ الاكتشاف</h3>
+            <p>اكتُشف القناع سنة 1922م على يد عالم الآثار البريطاني هوارد كارتر داخل مقبرة توت عنخ آمون (KV62) في وادي الملوك – الأقصر.</p>
+        </div>
+        
+        <div class="card">
+            <h2>أشهر الآثار الموجودة بمصر</h2>
+            <p>إنّ مصر هي بلد الحضارات، والعراقة، والأصالة، والتاريخ، وهي حاضنة نهر النيل، والوطن الأم لكلّ البلاد العربيّة، فهي تعتبر زينة البلاد.</p>
+            
+            <h3>مصر بها العديد من الأماكن الأثرية والتاريخية مثل:</h3>
+            <p>أهرامات الجيزة، مسجد عمرو بن العاص، قلعة قايتباي، الكنيسة المعلقة، دير سانت كاترين، الغابة المتحجرة، محمية رأس محمد، جبل موسى، وآثار أخرى كثيرة جداً</p>
+        </div>
+        
+        
+
+    <script>
+        // وظيفة البحث - محسنة
+        document.getElementById('search-button').addEventListener('click', performSearch);
+        
+        function performSearch() {
+            const searchTerm = document.getElementById('search-input').value.trim();
+            
+            if (searchTerm === '') {
+                alert('يرجى إدخال كلمة للبحث');
+                return;
+            }
+            
+            removeHighlights();
+            
+            const cards = document.querySelectorAll('.card');
+            let found = false;
+            
+            cards.forEach(card => {
+                const elements = card.querySelectorAll('h2, h3, p');
+                let cardContainsTerm = false;
+                
+                elements.forEach(element => {
+                    const originalText = element.textContent;
+                    
+                    if (originalText.toLowerCase().includes(searchTerm.toLowerCase())) {
+                        highlightText(element, searchTerm);
+                        cardContainsTerm = true;
+                    }
+                });
+                
+                if (cardContainsTerm && !found) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    found = true;
+                }
+            });
+            
+            if (!found) {
+                alert('لم يتم العثور على "' + searchTerm + '" في المحتوى');
+            }
+        }
+        
+        function highlightText(element, searchTerm) {
+            const text = element.innerHTML;
+            const regex = new RegExp(`(${escapeRegExp(searchTerm)})`, 'gi');
+            const highlightedText = text.replace(regex, '<span class="highlight">$1</span>');
+            element.innerHTML = highlightedText;
+        }
+        
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+        
+        function removeHighlights() {
+            const highlights = document.querySelectorAll('.highlight');
+            highlights.forEach(highlight => {
+                const parent = highlight.parentNode;
+                parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                parent.normalize(); // دمج النصوص المتجاورة
+            });
+        }
+        
+        // السماح بالبحث باستخدام زر Enter
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        // زر الدخول كزائر
+        document.getElementById('guest-btn').addEventListener('click', function() {
+            alert('مرحباً بك كزائر! يمكنك تصفح جميع محتويات الموقع.');
+        });
+        
+        // محاكاة تسجيل الدخول
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const email = prompt('أدخل بريدك الإلكتروني:');
+            if (!email) return;
+            
+            const password = prompt('أدخل كلمة المرور:');
+            if (!password) return;
+            
+            // محاكاة التحقق من بيانات المستخدم
+            if (email && password) {
+                alert('تم تسجيل الدخول بنجاح! مرحباً بك في موقع مصر - بلد الحضارات.');
+            } else {
+                alert('فشل تسجيل الدخول. يرجى التحقق من بياناتك.');
+            }
+        });
+        
+        // معالجة أخطاء تحميل الصور
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.onerror = function() {
+                    this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjQwMCIgeT0iMzAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM5OTkiPue+juWbvTwvdGV4dD48L3N2Zz4=';
+                    this.alt = 'صورة غير متوفرة';
+                };
+            });
+        });
+    </script>
+     
+    <div style="text-align: center; margin: 40px 0;">
+    <a href="about.html" class="btn btn-secondary" style="padding: 15px 30px; font-size: 18px; border-radius: 10px;">
+         About us 
+    </a>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
